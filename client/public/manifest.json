@@ -1,0 +1,60 @@
+{
+  "name": "PG Manager — Hostel & PG Cloud",
+  "short_name": "PG Manager",
+  "description": "High-performance property and hostel operations management cloud for property owners and resident customers.",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#4f46e5",
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Owner Portal",
+      "short_name": "Owner",
+      "description": "Access property portfolio and rooms",
+      "url": "/login?role=owner",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Customer Portal",
+      "short_name": "Customer",
+      "description": "Resident access for dues and maintenance",
+      "url": "/login?role=customer",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pay Rent Online",
+      "short_name": "Pay Rent",
+      "description": "Instant Razorpay online rent payment",
+      "url": "/customer/invoices",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}
+
