@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
+    
+    <!-- Mobile PWA Viewport Configuration -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <!-- PWA Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- PWA Meta Tags -->
+    <title>PG Manager — Hostel & PG Management Cloud</title>
+    <meta name="application-name" content="PG Manager" />
+    <meta name="description" content="High-performance hostel & PG operations management cloud for property owners and resident customers." />
+    
+    <!-- iOS Web App Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PG Manager" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    
+    <!-- Android / Chrome Theme Color -->
+    <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Vercel Geist Font (Geist Sans & Geist Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Immediate Theme Initialization (Prevents White Flash) -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('pg_theme') || localStorage.getItem('theme');
+          var supportDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && supportDark)) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="safe-top safe-bottom">
+    <div id="root">
+      <!-- Initial Pure CSS Dot Grid Wave Loader (Pre-Hydration) -->
+      <div id="initial-dot-wave-loader" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Geist',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;z-index:99999;user-select:none;transition:background 0.25s ease;">
+        <style>
+          #initial-dot-wave-loader {
+            background-color: #f8fafc;
+            color: #0f172a;
+          }
+          html.dark #initial-dot-wave-loader {
+            background-color: #090d16;
+            color: #f8fafc;
+          }
+          @keyframes init-wave {
+            0%, 100% {
+              transform: scale(0.35) translateY(0);
+              opacity: 0.22;
+              background-color: #6366f1;
+            }
+            35% {
+              transform: scale(1.22) translateY(-6px);
+              opacity: 1;
+              background-color: #8b5cf6;
+              box-shadow: 0 0 14px rgba(139, 92, 246, 0.7), 0 0 4px rgba(99, 102, 241, 0.9);
+            }
+            70% {
+              transform: scale(0.9) translateY(-1px);
+              opacity: 0.6;
+              background-color: #d946ef;
+            }
+          }
+          .init-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 9999px;
+            display: inline-block;
+            animation: init-wave 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            will-change: transform, opacity;
+          }
+          .init-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 11px;
+            align-items: center;
+            justify-content: center;
+          }
+          .init-card {
+            padding: 24px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(12px);
+          }
+          html.dark .init-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(30, 41, 59, 0.85);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+          }
+        </style>
+
+        <!-- Wave Card -->
+        <div class="init-card">
+          <div class="init-grid">
+            <span class="init-dot" style="animation-delay: 0ms;"></span>
+            <span class="init-dot" style="animation-delay: 105ms;"></span>
+            <span class="init-dot" style="animation-delay: 210ms;"></span>
+            <span class="init-dot" style="animation-delay: 315ms;"></span>
+            <span class="init-dot" style="animation-delay: 105ms;"></span>
+            <span class="init-dot" style="animation-delay: 210ms;"></span>
+            <span class="init-dot" style="animation-delay: 315ms;"></span>
+            <span class="init-dot" style="animation-delay: 420ms;"></span>
+            <span class="init-dot" style="animation-delay: 210ms;"></span>
+            <span class="init-dot" style="animation-delay: 315ms;"></span>
+            <span class="init-dot" style="animation-delay: 420ms;"></span>
+            <span class="init-dot" style="animation-delay: 525ms;"></span>
+            <span class="init-dot" style="animation-delay: 315ms;"></span>
+            <span class="init-dot" style="animation-delay: 420ms;"></span>
+            <span class="init-dot" style="animation-delay: 525ms;"></span>
+            <span class="init-dot" style="animation-delay: 630ms;"></span>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div style="margin-top: 22px; text-align: center; max-width: 280px;">
+          <div style="font-weight: 700; font-size: 15px; letter-spacing: -0.01em;">Loading PG Operations Cloud...</div>
+          <div style="font-size: 12px; opacity: 0.65; margin-top: 5px; font-weight: 500;">Initializing platform services</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

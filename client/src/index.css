@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================
+   GEIST SANS & GEIST MONO (Official Vercel Font)
+   https://vercel.com/font
+   ========================================================== */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-200;
+    letter-spacing: -0.015em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  code, pre, .font-mono {
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* ==========================================================
+   DYNAMIC MOVING BACKGROUND ANIMATIONS (Smooth 60fps GPU)
+   ========================================================== */
+
+@keyframes orb-float-1 {
+  0% {
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(140px, 90px) scale(1.18) rotate(90deg);
+  }
+  50% {
+    transform: translate(70px, 220px) scale(0.92) rotate(180deg);
+  }
+  75% {
+    transform: translate(-90px, 110px) scale(1.12) rotate(270deg);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1) rotate(360deg);
+  }
+}
+
+@keyframes orb-float-2 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(-160px, -110px) scale(1.22);
+  }
+  66% {
+    transform: translate(110px, -180px) scale(0.88);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes orb-float-3 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(180px, -130px) scale(1.25);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes orb-float-4 {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(-120px, 140px) scale(0.95);
+  }
+  66% {
+    transform: translate(-200px, 50px) scale(1.2);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 80px 80px;
+  }
+}
+
+@keyframes particle-rise {
+  0% {
+    transform: translateY(105vh) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-orb-1 {
+  animation: orb-float-1 18s ease-in-out infinite;
+}
+
+.animate-orb-2 {
+  animation: orb-float-2 22s ease-in-out infinite;
+}
+
+.animate-orb-3 {
+  animation: orb-float-3 16s ease-in-out infinite;
+}
+
+.animate-orb-4 {
+  animation: orb-float-4 24s ease-in-out infinite;
+}
+
+/* ==========================================================
+   STAGGERED WORD & TYPEWRITER CURSOR ANIMATIONS
+   ========================================================== */
+
+@keyframes cursor-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 0.85s ease-in-out infinite;
+}
+
+@keyframes word-stagger-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-word-stagger {
+  opacity: 0;
+  animation: word-stagger-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================
+   DOT GRID WAVE LOADING ANIMATION
+   ========================================================== */
+
+:root {
+  --dot-wave-start: #6366f1; /* indigo-500 */
+  --dot-wave-mid: #8b5cf6;   /* violet-500 */
+  --dot-wave-peak: #d946ef;  /* fuchsia-500 */
+  --dot-wave-glow: rgba(139, 92, 246, 0.65);
+}
+
+.dark {
+  --dot-wave-start: #818cf8; /* indigo-400 */
+  --dot-wave-mid: #a78bfa;   /* violet-400 */
+  --dot-wave-peak: #e879f9;  /* fuchsia-400 */
+  --dot-wave-glow: rgba(167, 139, 250, 0.85);
+}
+
+@keyframes dot-grid-wave {
+  0%, 100% {
+    transform: scale(0.35) translateY(0);
+    opacity: 0.22;
+    background-color: var(--dot-wave-start);
+    box-shadow: 0 0 0 transparent;
+  }
+  35% {
+    transform: scale(1.22) translateY(-6px);
+    opacity: 1;
+    background-color: var(--dot-wave-mid);
+    box-shadow: 0 0 14px var(--dot-wave-glow), 0 0 4px rgba(99, 102, 241, 0.9);
+  }
+  70% {
+    transform: scale(0.9) translateY(-1px);
+    opacity: 0.6;
+    background-color: var(--dot-wave-peak);
+    box-shadow: 0 0 6px var(--dot-wave-glow);
+  }
+}
+
+.animate-dot-grid-wave {
+  animation: dot-grid-wave 1.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+/* Animated moving dot/grid background */
+.bg-grid-moving {
+  background-size: 36px 36px;
+  background-image: radial-gradient(circle, rgba(99, 102, 241, 0.22) 1.5px, transparent 1.5px);
+  animation: grid-drift 16s linear infinite;
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dedicated sleek translucent scrollbar for scrolling sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+.dark .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.45);
+}
+.dark .sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.65);
+}
+
+/* ==========================================================
+   GLOBAL DARK MODE POLISH (Seamless Theme Transitions)
+   ========================================================== */
+
+.dark {
+  color-scheme: dark;
+}
+
+/* Moving dot grid styling in dark mode */
+.dark .bg-grid-moving {
+  background-image: radial-gradient(circle, rgba(129, 140, 248, 0.22) 1.5px, transparent 1.5px);
+}
+
+/* Dark mode scrollbars */
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Consistent dark mode card & border overrides */
+.dark .bg-white {
+  background-color: #0f172a;
+}
+.dark .bg-white\/90,
+.dark .bg-white\/85,
+.dark .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/90,
+.dark .border-slate-100 {
+  border-color: #1e293b;
+}
+
+.dark .text-slate-900 {
+  color: #f8fafc;
+}
+.dark .text-slate-800 {
+  color: #f1f5f9;
+}
+.dark .text-slate-700 {
+  color: #e2e8f0;
+}
+.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/90 {
+  background-color: rgba(2, 6, 23, 0.7);
+}
+
+.dark .bg-slate-100,
+.dark .bg-slate-100\/80,
+.dark .bg-slate-100\/90 {
+  background-color: rgba(30, 41, 59, 0.75);
+}
+
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+
+/* Form inputs & select in dark mode */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark select,
+.dark textarea {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #6366f1;
+}
+
+/* Tables and list rows */
+.dark tr:hover td {
+  background-color: rgba(30, 41, 59, 0.4);
+}
+
+/* ==========================================================
+   PWA & MOBILE RESPONSIVE ENHANCEMENTS
+   ========================================================== */
+
+/* Standalone PWA Safe Areas (notch & home indicator support) */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Touch optimization */
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Touch friendly minimum height for interactive controls */
+button, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Smooth mobile momentum scrolling */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars for clean horizontal tab bars on mobile */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
